@@ -64,6 +64,64 @@
       margin: 0 0 30px;
     }
 
+    /* ---------- Video ---------- */
+    .video {
+      position: relative;
+      margin: 0 0 40px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e9e4da;
+      border: 1px solid var(--line);
+    }
+
+    .video video,
+    .video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+      object-fit: cover;
+    }
+
+    .video video { display: none; }
+    .video.has-video video { display: block; }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 14px;
+      color: var(--ink-faint);
+      background:
+        radial-gradient(120% 90% at 50% 0%, #f3efe7 0%, #e7e1d5 100%);
+    }
+
+    .video.has-video .video-placeholder,
+    .video:has(iframe) .video-placeholder { display: none; }
+
+    .play {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      padding-left: 3px;
+      box-shadow: 0 8px 24px -10px rgba(31, 37, 34, 0.25);
+    }
+
+    .video-note {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
     .intro { max-width: 34em; }
 
     .intro p {
@@ -402,6 +460,25 @@
     <header>
       <p class="eyebrow">Four weeks · Tuesdays in February</p>
       <h1>Foundations Study</h1>
+
+      <!--
+        VIDEO — pick ONE option:
+
+        Option A · your own file: save it in this folder as "video.mp4" (keep it under ~100 MB for GitHub).
+                   Optional: add a cover image as "video-cover.jpg" and it will show before play.
+
+        Option B · YouTube or Vimeo: delete the <video> line below and paste the embed in its place, e.g.
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Foundations Study video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
+                  allowfullscreen></iframe>
+      -->
+      <figure class="video" id="video">
+        <video controls playsinline preload="metadata" src="video.mp4" poster="video-cover.jpg"></video>
+        <div class="video-placeholder" aria-hidden="true">
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.4-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.5Z"/></svg></span>
+          <span class="video-note">Video coming soon</span>
+        </div>
+      </figure>
       <div class="intro">
         <p class="lede">As Christians, there are foundational truths we need to have a firm grasp on to walk confidently in our faith. Do you struggle to read and understand your Bible? Do you ever question whether you’re truly saved? Are you unsure of who the Holy Spirit is and what role He plays in your life?</p>
         <p>These are foundational questions that, when left unanswered, can leave us feeling uncertain and hinder our spiritual growth. Understanding the core truths of our faith changes not only what we believe, but how we live.</p>
@@ -492,6 +569,14 @@
   <script>
     // Paste a form endpoint here (e.g. Formspree, Getform, Google Apps Script) to collect responses.
     const FORM_ENDPOINT = "";
+
+    // Show the video once a file actually loads; otherwise keep the placeholder.
+    const videoEl = document.querySelector("#video video");
+    if (videoEl) {
+      const show = () => document.getElementById("video").classList.add("has-video");
+      if (videoEl.readyState >= 1) show();
+      else videoEl.addEventListener("loadedmetadata", show, { once: true });
+    }
 
     const form = document.getElementById("reg");
     const otherCheck = document.getElementById("other-check");
