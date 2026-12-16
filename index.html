@@ -496,16 +496,18 @@
     <p class="schedule-note">Every Tuesday, February 2–23, 2027</p>
 
     <section class="card">
-      <form id="reg" novalidate>
+      <form id="reg" name="foundations-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="foundations-registration" />
+        <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
         <div class="field" data-field="name">
           <label class="label" for="name">Full Name</label>
-          <input type="text" id="name" name="Full Name" autocomplete="name" placeholder="Your full name" required />
+          <input type="text" id="name" name="full_name" autocomplete="name" placeholder="Your full name" required />
           <span class="error-msg">Please enter your full name.</span>
         </div>
 
         <div class="field" data-field="age">
           <label class="label" for="age">Age</label>
-          <input class="age-input" type="number" id="age" name="Age" inputmode="numeric" min="1" max="120" placeholder="Age" required />
+          <input class="age-input" type="number" id="age" name="age" inputmode="numeric" min="1" max="120" placeholder="Age" required />
           <span class="error-msg">Please enter your age.</span>
         </div>
 
@@ -513,17 +515,17 @@
           <legend class="label">What do you hope to gain from this study?</legend>
           <span class="hint">Select all that apply.</span>
           <div class="options">
-            <label class="option"><input type="checkbox" name="Goals" value="A greater understanding of the Trinity" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A greater understanding of the Trinity</span></label>
-            <label class="option"><input type="checkbox" name="Goals" value="Understanding the Holy Spirit and His role in my life" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Understanding the Holy Spirit and His role in my life</span></label>
-            <label class="option"><input type="checkbox" name="Goals" value="Understanding how to read the Bible and apply it to my life today" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Understanding how to read the Bible and apply it to my life today</span></label>
-            <label class="option"><input type="checkbox" name="Goals" value="Greater assurance and confidence in my salvation" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Greater assurance and confidence in my salvation</span></label>
-            <label class="option"><input type="checkbox" name="Goals" value="A deeper understanding of what Jesus accomplished on the cross" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A deeper understanding of what Jesus accomplished on the cross</span></label>
-            <label class="option"><input type="checkbox" name="Goals" value="Other" id="other-check" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Other</span></label>
+            <label class="option"><input type="checkbox" name="goals" value="A greater understanding of the Trinity" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A greater understanding of the Trinity</span></label>
+            <label class="option"><input type="checkbox" name="goals" value="Understanding the Holy Spirit and His role in my life" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Understanding the Holy Spirit and His role in my life</span></label>
+            <label class="option"><input type="checkbox" name="goals" value="Understanding how to read the Bible and apply it to my life today" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Understanding how to read the Bible and apply it to my life today</span></label>
+            <label class="option"><input type="checkbox" name="goals" value="Greater assurance and confidence in my salvation" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Greater assurance and confidence in my salvation</span></label>
+            <label class="option"><input type="checkbox" name="goals" value="A deeper understanding of what Jesus accomplished on the cross" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A deeper understanding of what Jesus accomplished on the cross</span></label>
+            <label class="option"><input type="checkbox" name="goals" value="Other" id="other-check" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Other</span></label>
           </div>
           <div class="other-wrap" id="other-wrap">
             <div>
               <label class="visually-hidden" for="other-text" style="position:absolute;left:-9999px">Please elaborate</label>
-              <input type="text" id="other-text" name="Other (details)" placeholder="Tell us a little more…" tabindex="-1" />
+              <input type="text" id="other-text" name="goals_other" placeholder="Tell us a little more…" tabindex="-1" />
             </div>
           </div>
           <span class="error-msg" id="goals-error">Please select at least one option.</span>
@@ -536,16 +538,16 @@
           <p>Please consider this commitment seriously before registering. If you are unable to make these four weeks a priority, we lovingly encourage you to wait for a future opportunity. Our desire is not simply for you to attend, but to genuinely grow, engage, and develop a stronger foundation for your faith.</p>
 
           <div class="agree field" data-field="agree">
-            <label class="option"><input type="checkbox" id="agree" name="Commitment" value="Agreed" required /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I agree to prioritize all four Tuesday gatherings, complete the weekly readings, and intentionally engage in this study.</span></label>
+            <label class="option"><input type="checkbox" id="agree" name="commitment" value="Agreed" required /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I agree to prioritize all four Tuesday gatherings, complete the weekly readings, and intentionally engage in this study.</span></label>
             <span class="error-msg">Please confirm your commitment to register.</span>
           </div>
 
           <div class="miss field" data-field="miss">
-            <label class="option"><input type="checkbox" id="miss-check" name="Might miss a Tuesday" value="Yes" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I might miss a Tuesday <span class="optional">Optional</span></span></label>
+            <label class="option"><input type="checkbox" id="miss-check" name="might_miss_a_tuesday" value="Yes" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I might miss a Tuesday <span class="optional">Optional</span></span></label>
             <div class="other-wrap" id="miss-wrap">
               <div>
                 <label for="miss-text" class="sub-label">Which date, and why? Let us know so we can help you stay caught up.</label>
-                <textarea id="miss-text" name="Missed Tuesday (details)" rows="3" placeholder="e.g. Feb 16, work travel" tabindex="-1"></textarea>
+                <textarea id="miss-text" name="missed_tuesday_details" rows="3" placeholder="e.g. Feb 16, work travel" tabindex="-1"></textarea>
               </div>
             </div>
             <span class="error-msg">Please share a few details, or uncheck this box.</span>
@@ -567,9 +569,6 @@
   </main>
 
   <script>
-    // Paste a form endpoint here (e.g. Formspree, Getform, Google Apps Script) to collect responses.
-    const FORM_ENDPOINT = "";
-
     // Show the video once a file actually loads; otherwise keep the placeholder.
     const videoEl = document.querySelector("#video video");
     if (videoEl) {
@@ -608,7 +607,7 @@
         name: () => document.getElementById("name").value.trim().length > 1,
         age: () => { const n = Number(document.getElementById("age").value); return Number.isInteger(n) && n >= 1 && n <= 120; },
         goals: () => {
-          const any = form.querySelectorAll('input[name="Goals"]:checked').length > 0;
+          const any = form.querySelectorAll('input[name="goals"]:checked').length > 0;
           if (!any) { goalsError.textContent = "Please select at least one option."; return false; }
           if (otherCheck.checked && !otherText.value.trim()) { goalsError.textContent = "Please tell us a little more about “Other.”"; return false; }
           return true;
@@ -645,14 +644,18 @@
       btn.textContent = "Registering…";
 
       try {
-        if (FORM_ENDPOINT) {
-          const res = await fetch(FORM_ENDPOINT, {
-            method: "POST",
-            headers: { Accept: "application/json" },
-            body: new FormData(form),
-          });
-          if (!res.ok) throw new Error("Request failed");
-        }
+        // Netlify Forms: post URL-encoded to the site root. All checked goals
+        // are joined into one "goals" value so every choice shows up.
+        const data = new FormData(form);
+        const goals = data.getAll("goals").join(", ");
+        data.delete("goals");
+        data.set("goals", goals);
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(data).toString(),
+        });
+        if (!res.ok) throw new Error("Request failed: " + res.status);
         form.style.display = "none";
         document.getElementById("success").classList.add("show");
         document.querySelector(".card").scrollIntoView({ behavior: "smooth", block: "start" });
