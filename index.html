@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foundations Study · Registration</title>
+  <meta name="description" content="Register for Foundations, a four-week study on the foundational truths of the Christian faith. Tuesdays, February 2–23, 2027." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f4ee;
+      --card: #fffdf9;
+      --ink: #1f2522;
+      --ink-soft: #545b56;
+      --ink-faint: #8b908b;
+      --line: #e4dfd5;
+      --accent: #5d6b4f;        /* olive */
+      --accent-deep: #45513a;
+      --accent-wash: #eef0e8;
+      --error: #a5442f;
+      --radius: 14px;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 72px 24px 96px;
+    }
+
+    /* ---------- Header ---------- */
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(42px, 9vw, 60px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0 0 30px;
+    }
+
+    .intro { max-width: 34em; }
+
+    .intro p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+    }
+
+    .intro p:last-child { margin-bottom: 0; }
+
+    .intro .lede {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    /* ---------- Schedule ---------- */
+    .schedule {
+      margin: 44px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .schedule li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 12px 12px;
+      text-align: center;
+    }
+
+    .schedule .wk {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .schedule .date {
+      display: block;
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.2;
+      margin: 4px 0 2px;
+    }
+
+    .schedule .time {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .schedule-note {
+      margin: 14px 0 0;
+      font-size: 14px;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+
+    /* ---------- Form card ---------- */
+    .card {
+      margin-top: 56px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 44px 40px;
+      box-shadow: 0 1px 2px rgba(31, 37, 34, 0.03), 0 12px 40px -18px rgba(31, 37, 34, 0.12);
+    }
+
+    .field + .field { margin-top: 34px; }
+
+    .label {
+      display: block;
+      font-weight: 500;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-faint);
+      margin: -6px 0 14px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 15px;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      appearance: none;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+    input[type="text"]::placeholder,
+    input[type="number"]::placeholder { color: #b3b4ad; }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(93, 107, 79, 0.14);
+    }
+
+    .age-input { max-width: 140px; }
+
+    /* ---------- Checkbox options ---------- */
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; }
+
+    .options { display: grid; gap: 10px; }
+
+    .option {
+      position: relative;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      line-height: 1.45;
+    }
+
+    .option:hover { border-color: #cfc9bc; }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px; height: 1px;
+    }
+
+    .box {
+      flex: 0 0 20px;
+      width: 20px; height: 20px;
+      margin-top: 1px;
+      border: 1.5px solid #c4c0b5;
+      border-radius: 6px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      transition: background .15s, border-color .15s;
+    }
+
+    .box svg { width: 12px; height: 12px; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+
+    .option input:checked ~ .box { background: var(--accent); border-color: var(--accent); }
+    .option input:checked ~ .box svg { opacity: 1; transform: scale(1); }
+    .option:has(input:checked) { border-color: var(--accent); background: var(--accent-wash); }
+    .option input:focus-visible ~ .box { box-shadow: 0 0 0 4px rgba(93, 107, 79, 0.2); }
+
+    .other-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .25s ease;
+    }
+    .other-wrap.open { grid-template-rows: 1fr; }
+    .other-wrap > div { overflow: hidden; }
+    .other-wrap input { margin-top: 10px; }
+
+    /* ---------- Commitment ---------- */
+    .commitment {
+      margin-top: 44px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+    }
+
+    .commitment h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px;
+    }
+
+    .commitment p {
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+    }
+
+    .commitment p.lead {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .agree { margin-top: 26px; }
+
+    .agree .option { padding: 18px; font-weight: 500; }
+
+    .miss { margin-top: 12px; }
+    .miss .option { padding: 16px 18px; color: var(--ink-soft); }
+
+    .optional {
+      margin-left: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-faint);
+    }
+
+    .sub-label {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 14px 0 8px;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 15px;
+      resize: vertical;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    textarea::placeholder { color: #b3b4ad; }
+    textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(93, 107, 79, 0.14);
+    }
+    .invalid textarea { border-color: var(--error); }
+
+    /* ---------- Errors ---------- */
+    .error-msg {
+      display: none;
+      font-size: 14px;
+      color: var(--error);
+      margin-top: 8px;
+    }
+    .invalid .error-msg { display: block; }
+    .invalid input[type="text"],
+    .invalid input[type="number"],
+    .invalid .option { border-color: var(--error); }
+
+    /* ---------- Submit ---------- */
+    .submit {
+      margin-top: 36px;
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #fff;
+      background: var(--accent);
+      border: 0;
+      border-radius: 12px;
+      padding: 17px 24px;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .submit:hover { background: var(--accent-deep); }
+    .submit:active { transform: translateY(1px); }
+    .submit:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(93, 107, 79, 0.25); }
+    .submit[disabled] { opacity: .6; cursor: default; }
+
+    .required-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-faint);
+      margin: 16px 0 0;
+    }
+
+    /* ---------- Success ---------- */
+    .success { display: none; text-align: center; padding: 20px 0; }
+    .success.show { display: block; }
+    .success .mark {
+      width: 56px; height: 56px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: var(--accent-wash);
+      display: grid; place-items: center;
+      color: var(--accent);
+    }
+    .success h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 32px;
+      margin: 0 0 12px;
+    }
+    .success p { color: var(--ink-soft); margin: 0 auto; max-width: 26em; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-faint);
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 560px) {
+      .page { padding: 48px 18px 72px; }
+      .intro .lede { font-size: 19px; }
+      .intro p { font-size: 16px; }
+      .schedule { grid-template-columns: repeat(2, 1fr); margin-top: 36px; }
+      .card { margin-top: 40px; padding: 32px 22px; border-radius: 18px; }
+      .commitment h2 { font-size: 26px; }
+      .commitment p.lead { font-size: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Four weeks · Tuesdays in February</p>
+      <h1>Foundations Study</h1>
+      <div class="intro">
+        <p class="lede">As Christians, there are foundational truths we need to have a firm grasp on to walk confidently in our faith. Do you struggle to read and understand your Bible? Do you ever question whether you’re truly saved? Are you unsure of who the Holy Spirit is and what role He plays in your life?</p>
+        <p>These are foundational questions that, when left unanswered, can leave us feeling uncertain and hinder our spiritual growth. Understanding the core truths of our faith changes not only what we believe, but how we live.</p>
+        <p>That’s what this study is all about—building a stronger foundation and becoming more confident in our faith in Jesus.</p>
+        <p>Join me for four weeks as we grow together, have honest conversations about our struggles, explore what Scripture says, and gain practical tools to help us grow in these essential areas of our faith.</p>
+      </div>
+    </header>
+
+    <ol class="schedule" aria-label="Study schedule">
+      <li><span class="wk">Week 1</span><span class="date">Feb 2</span><span class="time">6:30–8pm</span></li>
+      <li><span class="wk">Week 2</span><span class="date">Feb 9</span><span class="time">6:30–8pm</span></li>
+      <li><span class="wk">Week 3</span><span class="date">Feb 16</span><span class="time">6:30–8pm</span></li>
+      <li><span class="wk">Week 4</span><span class="date">Feb 23</span><span class="time">6:30–8pm</span></li>
+    </ol>
+    <p class="schedule-note">Every Tuesday, February 2–23, 2027</p>
+
+    <section class="card">
+      <form id="reg" novalidate>
+        <div class="field" data-field="name">
+          <label class="label" for="name">Full Name</label>
+          <input type="text" id="name" name="Full Name" autocomplete="name" placeholder="Your full name" required />
+          <span class="error-msg">Please enter your full name.</span>
+        </div>
+
+        <div class="field" data-field="age">
+          <label class="label" for="age">Age</label>
+          <input class="age-input" type="number" id="age" name="Age" inputmode="numeric" min="1" max="120" placeholder="Age" required />
+          <span class="error-msg">Please enter your age.</span>
+        </div>
+
+        <fieldset class="field" data-field="goals">
+          <legend class="label">What do you hope to gain from this study?</legend>
+          <span class="hint">Select all that apply.</span>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="Goals" value="A greater understanding of the Trinity" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A greater understanding of the Trinity</span></label>
+            <label class="option"><input type="checkbox" name="Goals" value="Understanding the Holy Spirit and His role in my life" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Understanding the Holy Spirit and His role in my life</span></label>
+            <label class="option"><input type="checkbox" name="Goals" value="Understanding how to read the Bible and apply it to my life today" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Understanding how to read the Bible and apply it to my life today</span></label>
+            <label class="option"><input type="checkbox" name="Goals" value="Greater assurance and confidence in my salvation" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Greater assurance and confidence in my salvation</span></label>
+            <label class="option"><input type="checkbox" name="Goals" value="A deeper understanding of what Jesus accomplished on the cross" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A deeper understanding of what Jesus accomplished on the cross</span></label>
+            <label class="option"><input type="checkbox" name="Goals" value="Other" id="other-check" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Other</span></label>
+          </div>
+          <div class="other-wrap" id="other-wrap">
+            <div>
+              <label class="visually-hidden" for="other-text" style="position:absolute;left:-9999px">Please elaborate</label>
+              <input type="text" id="other-text" name="Other (details)" placeholder="Tell us a little more…" tabindex="-1" />
+            </div>
+          </div>
+          <span class="error-msg" id="goals-error">Please select at least one option.</span>
+        </fieldset>
+
+        <section class="commitment" aria-labelledby="commit-title">
+          <h2 id="commit-title">Commitment &amp; Expectations</h2>
+          <p class="lead">Growth requires intentionality. This study is more than attending a weekly gathering; it’s a commitment to investing in your relationship with Jesus and growing alongside others.</p>
+          <p>By signing up, we ask that you prioritize all four Tuesday gatherings, unless an emergency arises, and complete the assigned readings throughout each week.</p>
+          <p>Please consider this commitment seriously before registering. If you are unable to make these four weeks a priority, we lovingly encourage you to wait for a future opportunity. Our desire is not simply for you to attend, but to genuinely grow, engage, and develop a stronger foundation for your faith.</p>
+
+          <div class="agree field" data-field="agree">
+            <label class="option"><input type="checkbox" id="agree" name="Commitment" value="Agreed" required /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I agree to prioritize all four Tuesday gatherings, complete the weekly readings, and intentionally engage in this study.</span></label>
+            <span class="error-msg">Please confirm your commitment to register.</span>
+          </div>
+
+          <div class="miss field" data-field="miss">
+            <label class="option"><input type="checkbox" id="miss-check" name="Might miss a Tuesday" value="Yes" /><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.8 9 10 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I might miss a Tuesday <span class="optional">Optional</span></span></label>
+            <div class="other-wrap" id="miss-wrap">
+              <div>
+                <label for="miss-text" class="sub-label">Which date, and why? Let us know so we can help you stay caught up.</label>
+                <textarea id="miss-text" name="Missed Tuesday (details)" rows="3" placeholder="e.g. Feb 16, work travel" tabindex="-1"></textarea>
+              </div>
+            </div>
+            <span class="error-msg">Please share a few details, or uncheck this box.</span>
+          </div>
+        </section>
+
+        <button class="submit" type="submit">Register for Foundations</button>
+        <p class="required-note">All fields are required unless marked optional.</p>
+      </form>
+
+      <div class="success" id="success" role="status" aria-live="polite">
+        <div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2>You’re registered.</h2>
+        <p>Thank you for committing to these four weeks. We’ll see you Tuesday, February 2 at 6:30pm.</p>
+      </div>
+    </section>
+
+    <footer>Foundations Study · February 2027</footer>
+  </main>
+
+  <script>
+    // Paste a form endpoint here (e.g. Formspree, Getform, Google Apps Script) to collect responses.
+    const FORM_ENDPOINT = "";
+
+    const form = document.getElementById("reg");
+    const otherCheck = document.getElementById("other-check");
+    const otherWrap = document.getElementById("other-wrap");
+    const otherText = document.getElementById("other-text");
+    const goalsError = document.getElementById("goals-error");
+
+    otherCheck.addEventListener("change", () => {
+      otherWrap.classList.toggle("open", otherCheck.checked);
+      otherText.tabIndex = otherCheck.checked ? 0 : -1;
+      if (otherCheck.checked) setTimeout(() => otherText.focus(), 200);
+    });
+
+    const missCheck = document.getElementById("miss-check");
+    const missWrap = document.getElementById("miss-wrap");
+    const missText = document.getElementById("miss-text");
+
+    missCheck.addEventListener("change", () => {
+      missWrap.classList.toggle("open", missCheck.checked);
+      missText.tabIndex = missCheck.checked ? 0 : -1;
+      if (missCheck.checked) setTimeout(() => missText.focus(), 200);
+      else field("miss").classList.remove("invalid");
+    });
+
+    const field = (k) => form.querySelector(`[data-field="${k}"]`);
+
+    function validate() {
+      const checks = {
+        name: () => document.getElementById("name").value.trim().length > 1,
+        age: () => { const n = Number(document.getElementById("age").value); return Number.isInteger(n) && n >= 1 && n <= 120; },
+        goals: () => {
+          const any = form.querySelectorAll('input[name="Goals"]:checked').length > 0;
+          if (!any) { goalsError.textContent = "Please select at least one option."; return false; }
+          if (otherCheck.checked && !otherText.value.trim()) { goalsError.textContent = "Please tell us a little more about “Other.”"; return false; }
+          return true;
+        },
+        agree: () => document.getElementById("agree").checked,
+        miss: () => !missCheck.checked || missText.value.trim().length > 0,
+      };
+      let first = null;
+      for (const [k, fn] of Object.entries(checks)) {
+        const ok = fn();
+        field(k).classList.toggle("invalid", !ok);
+        if (!ok && !first) first = field(k);
+      }
+      return first;
+    }
+
+    form.addEventListener("input", (e) => {
+      const f = e.target.closest("[data-field]");
+      if (f && f.classList.contains("invalid")) validate();
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const firstBad = validate();
+      if (firstBad) {
+        firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+        const input = firstBad.querySelector("input");
+        if (input) input.focus({ preventScroll: true });
+        return;
+      }
+
+      const btn = form.querySelector(".submit");
+      btn.disabled = true;
+      btn.textContent = "Registering…";
+
+      try {
+        if (FORM_ENDPOINT) {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: new FormData(form),
+          });
+          if (!res.ok) throw new Error("Request failed");
+        }
+        form.style.display = "none";
+        document.getElementById("success").classList.add("show");
+        document.querySelector(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch {
+        btn.disabled = false;
+        btn.textContent = "Register for Foundations";
+        alert("Something went wrong. Please try again in a moment.");
+      }
+    });
+  </script>
+</body>
+</html>
